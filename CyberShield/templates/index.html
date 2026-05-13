@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>CyberShield</title>
+
+<link rel="stylesheet"
+href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+<canvas id="matrix"></canvas>
+
+<div class="container">
+
+    <h1 class="glow">CYBERSHIELD</h1>
+
+    <p class="subtitle">
+        Advanced Encryption & Decryption System
+    </p>
+
+    <!-- ENCRYPT FORM -->
+
+    <form method="POST">
+
+        <h2>Encrypt Message</h2>
+
+        <textarea
+            name="encrypt_text"
+            placeholder="Enter message to encrypt..."
+        ></textarea>
+
+        <button type="submit">
+            ENCRYPT
+        </button>
+
+    </form>
+
+    {% if encrypted %}
+
+    <div class="result-box">
+
+        <h2>Encrypted Output</h2>
+
+        <p>{{ encrypted }}</p>
+
+    </div>
+
+    {% endif %}
+
+    <!-- DECRYPT FORM -->
+
+    <form method="POST">
+
+        <h2 style="margin-top:30px;">
+            Decrypt Message
+        </h2>
+
+        <textarea
+            name="decrypt_text"
+            placeholder="Paste encrypted text..."
+        ></textarea>
+
+        <button type="submit">
+            DECRYPT
+        </button>
+
+    </form>
+
+    {% if decrypted %}
+
+    <div class="result-box">
+
+        <h2>Decrypted Output</h2>
+
+        <p>{{ decrypted }}</p>
+
+    </div>
+
+    {% endif %}
+
+</div>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+<script src="{{ url_for('static', filename='matrix.js') }}"></script>
+
+</body>
+</html>
